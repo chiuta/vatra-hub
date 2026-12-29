@@ -19,26 +19,33 @@ const map = L.map('map', { zoomControl: false }).setView(store.get('view', [44.4
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap (ODbL)' }).addTo(map);
 const group = L.layerGroup().addTo(map);
 let me = null;
+// LIBER și TRONUL își publică singure datele, în formatul lor; le aducem la [lat, lon, id, nume, {etichete}]
+const ADAPT = {
+  liber: r => [r[0], r[1], 'p:' + r[0] + ',' + r[1], r[2], {}],
+  tronul: r => [r[0], r[1], r[2], r[3], { opening_hours: r[7] }]
+};
+const base = l => l.data || DATA + l.id + '/';
 const json = async u => { const r = await fetch(u); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); };
 
 async function load(l, everywhere) {
   const s = state[l.id];
   try {
     if (!s.index) {
-      s.index = await json(DATA + l.id + '/index.json');
-      try { const r = await json(DATA + l.id + '/reports.json'); for (const [id, v] of Object.entries(r.points || {})) if (l.bad.includes(v.type)) s.bad.add(id); s.added = r.added || []; } catch {}
+      s.index = await json(base(l) + 'index.json');
+      if (!l.data) try { const r = await json(base(l) + 'reports.json'); for (const [id, v] of Object.entries(r.points || {})) if (l.bad.includes(v.type)) s.bad.add(id); s.added = r.added || []; } catch {}
     }
     const b = map.getBounds();
     await Promise.all(Object.entries(s.index.files).map(async ([c, f]) => {
+      if (everywhere && f.cc && f.cc !== 'RO') return;
       const hit = everywhere || (f.b[0] <= b.getNorth() && f.b[2] >= b.getSouth() && f.b[1] <= b.getEast() && f.b[3] >= b.getWest());
       if (!hit || s.counties[c]) return;
       s.counties[c] = [];
-      try { s.counties[c] = (await json(DATA + l.id + '/' + c + '.json')).p; } catch { delete s.counties[c]; }
+      try { const p = (await json(base(l) + c + '.json')).p; s.counties[c] = ADAPT[l.id] ? p.map(ADAPT[l.id]) : p; } catch { delete s.counties[c]; }
     }));
   } catch { /* stratul nu are încă date */ }
 }
 const points = l => [...Object.values(state[l.id].counties).flat(), ...(state[l.id].added || [])];
-const appLink = (l, p) => `https://${l.id}.fediverse.ro/app/?lat=${p[0]}&lon=${p[1]}&z=18`;
+const appLink = (l, p) => (l.url || `https://${l.id}.fediverse.ro/app/`) + (l.url && !l.deep ? '' : `?lat=${p[0]}&lon=${p[1]}&z=18`);
 function card(l, p) {
   const d = el('div', '', 'item'); d.style.setProperty('--c', l.color);
   d.append(el('b', l.icon + ' ' + (p?.[3] || l.label[lang])));
