@@ -20,5 +20,7 @@ const options = Object.entries(LANGS).filter(([l]) => P[l]).map(([l, n]) => `<op
 writeFileSync(`${out}/index.html`, html.replace(/const P=\{.*\};\n/, () => `const P=${JSON.stringify(P).replace(/</g, '\\u003c')};\n`).replace('<!--langs-->', () => options));
 cpSync(`${core}/src/geo.js`, `${out}/app/geo.js`);
 writeFileSync(`${out}/app/layers.js`, `globalThis.LAYERS = ${JSON.stringify(layers)};\nglobalThis.HUB_L10N = ${JSON.stringify(ui)};\n`);
-for (const f of ['manifest.webmanifest', 'icon.svg']) cpSync(`${out}/app/${f}`, `${out}/${f}`);
+cpSync(`${core}/art/vatra`, `${out}/app`, { recursive: true }); // sigla și cardul de share
+cpSync(`${core}/art/vatra/og.jpg`, `${out}/og.jpg`);
+for (const f of ['manifest.webmanifest', 'icon.svg', 'icon-180.png']) cpSync(`${out}/app/${f}`, `${out}/${f}`);
 console.log(`VATRA → ${out} (${layers.length} straturi)`);

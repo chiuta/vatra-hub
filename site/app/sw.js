@@ -1,7 +1,7 @@
 /* VATRA — rețea întâi, cache doar fără rețea. Tile-urile OSM nu se păstrează. Apache-2.0 — Alexio. */
 'use strict';
-const CACHE = 'vatra-hub-4';
-const CORE = ['./', 'index.html', 'app.js', 'geo.js', 'layers.js', 'manifest.webmanifest', 'icon.svg', 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css', 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'];
+const CACHE = 'vatra-hub-5';
+const CORE = ['./', 'index.html', 'app.js', 'geo.js', 'layers.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css', 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(CORE.map(u => c.add(u)))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
