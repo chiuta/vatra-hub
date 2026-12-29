@@ -8,11 +8,12 @@ const L10N = {
   de: { _: 'Deutsch', near: '📍 Was ist in der Nähe?', inview: '{n} Orte im Ausschnitt', loading: 'Lädt…', none: 'Wähle mindestens eine Ebene.', noloc: 'Kein Standort: Karte von Hand verschieben.', nothing: 'nichts bekannt', walk: '~{n} Min. zu Fuß', open: 'Jetzt geöffnet', closed: 'Jetzt geschlossen', go: '🧭 Bring mich hin', app: 'In {a} öffnen', sos: 'Notfall: ZUERST 112 anrufen.' },
   fr: { _: 'Français', near: '📍 Qu’y a-t-il près de moi ?', inview: '{n} lieux dans la vue', loading: 'Chargement…', none: 'Choisissez au moins une couche.', noloc: 'Pas de localisation : déplacez la carte.', nothing: 'rien de connu', walk: '~{n} min à pied', open: 'Ouvert', closed: 'Fermé', go: '🧭 Y aller', app: 'Ouvrir dans {a}', sos: 'Urgence : appelez D’ABORD le 112.' }
 };
+Object.assign(L10N, globalThis.HUB_L10N);
 const G = globalThis.VatraGeo, $ = id => document.getElementById(id);
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('vatra:' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('vatra:' + k, JSON.stringify(v)); } catch {} } };
-let lang = store.get('lang', (navigator.language || 'ro').slice(0, 2)); if (!L10N[lang]) lang = 'en';
-const t = (k, v = {}) => L10N[lang][k].replace(/\{(\w+)\}/g, (_, n) => v[n]);
+let lang = store.get('lang', (navigator.language || 'ro').split('-')[0]); if (!L10N[lang]) lang = 'en';
+const t = (k, v = {}) => (L10N[lang][k] ?? L10N.en[k]).replace(/\{(\w+)\}/g, (_, n) => v[n]);
 const active = new Set(store.get('layers', ['cismeaua', 'farmacia']));
 const state = Object.fromEntries(LAYERS.map(l => [l.id, { index: null, counties: {}, bad: new Set() }]));
 const map = L.map('map', { zoomControl: false }).setView(store.get('view', [44.4268, 26.1025]), 14);
@@ -48,7 +49,7 @@ const points = l => [...Object.values(state[l.id].counties).flat(), ...(state[l.
 const appLink = (l, p) => (l.url || `https://${l.id}.fediverse.ro/app/`) + (l.url && !l.deep ? '' : `?lat=${p[0]}&lon=${p[1]}&z=18`);
 function card(l, p) {
   const d = el('div', '', 'item'); d.style.setProperty('--c', l.color);
-  d.append(el('b', l.icon + ' ' + (p?.[3] || l.label[lang])));
+  d.append(el('b', l.icon + ' ' + (p?.[3] || (l.label[lang] ?? l.label.en))));
   if (!p) { d.append(el('div', t('nothing'))); return d; }
   if (me) { const m = G.dist(me[0], me[1], p[0], p[1]); d.append(el('div', G.fmtDist(m) + (m <= 5000 ? ' · ' + t('walk', { n: G.walkMin(m) }) : ''))); }
   const open = G.isOpen(p[4].opening_hours); if (open !== null) d.append(el('div', '🕒 ' + t(open ? 'open' : 'closed')));
@@ -75,7 +76,7 @@ function render() {
         L.circleMarker([p[0], p[1]], { radius: 7, weight: 2, color: '#fff', fillColor: state[l.id].bad.has(p[2]) ? '#999' : l.color, fillOpacity: .95 }).on('click', () => sheet([card(l, p)], SOS.includes(l.id))).addTo(group);
       } else {
         const at = [g.reduce((s, p) => s + p[0], 0) / g.length, g.reduce((s, p) => s + p[1], 0) / g.length];
-        L.marker(at, { title: l.label[lang] + ': ' + g.length, icon: L.divIcon({ className: 'cl', iconSize: [34, 34], html: `<div style="--c:${l.color}">${g.length}</div>` }) }).on('click', () => map.setView(at, Math.min(15, z + 2))).addTo(group);
+        L.marker(at, { title: (l.label[lang] ?? l.label.en) + ': ' + g.length, icon: L.divIcon({ className: 'cl', iconSize: [34, 34], html: `<div style="--c:${l.color}">${g.length}</div>` }) }).on('click', () => map.setView(at, Math.min(15, z + 2))).addTo(group);
       }
     }
   }
@@ -96,9 +97,10 @@ $('near').onclick = () => navigator.geolocation?.getCurrentPosition(async pos =>
 }, () => { $('status').textContent = t('noloc'); }, { enableHighAccuracy: true, timeout: 12000 });
 function texts() {
   document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'yi' ? 'rtl' : 'ltr';
   $('near').textContent = t('near');
   $('layers').replaceChildren(...LAYERS.map(l => {
-    const b = el('button', l.icon + ' ' + l.label[lang]); b.style.setProperty('--c', l.color); b.setAttribute('aria-pressed', active.has(l.id));
+    const b = el('button', l.icon + ' ' + (l.label[lang] ?? l.label.en)); b.style.setProperty('--c', l.color); b.setAttribute('aria-pressed', active.has(l.id));
     b.onclick = () => { active.has(l.id) ? active.delete(l.id) : active.add(l.id); b.setAttribute('aria-pressed', active.has(l.id)); store.set('layers', [...active]); render(); refresh(); };
     return b;
   }));
