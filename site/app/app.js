@@ -57,7 +57,7 @@ function card(l, p) {
   d.append(go, app); return d;
 }
 function sheet(cards, sos) { $('body').replaceChildren(...(sos ? [el('p', t('sos'), 'notice')] : []), ...cards); $('sheet').hidden = false; }
-const SOS = ['defibrilatorul', 'scutul'];
+const SOS = ['defibrilatorul', 'scutul', 'spitalul'];
 function render() {
   group.clearLayers();
   const b = map.getBounds(), z = map.getZoom(); let n = 0;
