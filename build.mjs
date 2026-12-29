@@ -1,5 +1,5 @@
 // node build.mjs <vatra-core> <ieșire>  — asamblează prezentarea (rădăcină) și aplicația (/app/). Apache-2.0 — Alexio.
-import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 const [core, out] = process.argv.slice(2);
@@ -14,11 +14,23 @@ for (const [l, name] of Object.entries(LANGS)) {
 }
 mkdirSync(out, { recursive: true });
 cpSync('site', out, { recursive: true });
-const html = readFileSync(`${out}/index.html`, 'utf8');
-const P = { ...JSON.parse(html.match(/const P=(\{.*\});\n/)[1]), ...page };
-const options = Object.entries(LANGS).filter(([l]) => P[l]).map(([l, n]) => `<option value="${l}">${n}</option>`).join('');
-writeFileSync(`${out}/index.html`, html.replace(/const P=\{.*\};\n/, () => `const P=${JSON.stringify(P).replace(/</g, '\\u003c')};\n`).replace('<!--langs-->', () => options));
+// prezentarea se face cu același șablon ca la aplicații; textele proprii vin din site/pagina.json și i18n/
+const texts = { ...JSON.parse(readFileSync('site/pagina.json', 'utf8')), ...page };
+const { execFileSync } = await import('node:child_process');
+const tmp = `${out}/.prezentare`;
+mkdirSync(tmp, { recursive: true });
+const ro = texts.ro;
+writeFileSync(`${tmp}/app.json`, JSON.stringify({
+  id: 'vatra', name: 'VATRA', repo: 'vatra-hub', color: '#c2410c', icon: '🔥', tagline: ro.h, reports: {},
+  layers: layers.map(l => [l.id, l.name]),
+  i18n: Object.fromEntries(Object.entries(texts).map(([l, t]) => [l, { tagline: t.h, reports: {} }])),
+  landing: Object.fromEntries(Object.entries(texts).map(([l, t]) => [l, { headline: t.h, lead: t.lead, cards: [], faq: [] }]))
+}));
+execFileSync(process.execPath, [resolve(core, 'landing.mjs'), tmp, out], { stdio: 'inherit' });
+rmSync(tmp, { recursive: true });
+rmSync(`${out}/pagina.json`);
 cpSync(`${core}/src/geo.js`, `${out}/app/geo.js`);
+cpSync(`${core}/src/fedi.js`, `${out}/app/fedi.js`);
 writeFileSync(`${out}/app/layers.js`, `globalThis.LAYERS = ${JSON.stringify(layers)};\nglobalThis.HUB_L10N = ${JSON.stringify(ui)};\n`);
 cpSync(`${core}/art/vatra`, `${out}/app`, { recursive: true }); // sigla și cardul de share
 cpSync(`${core}/art/vatra/og.jpg`, `${out}/og.jpg`);

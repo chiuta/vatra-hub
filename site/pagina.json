@@ -1,0 +1,87 @@
+{
+ "ro": {
+  "more": "Și alte straturi:",
+  "h": "Ce ai în jurul tău?",
+  "lead": "Apă, farmacii, defibrilatoare, încărcare, accesibilitate și locuri de urgență din România, pe o singură hartă.",
+  "open": "Deschide harta",
+  "each": "Fiecare strat e și o aplicație separată, cu raportări:",
+  "other": "Parcările și toaletele sunt și ele pe hartă, cu aplicațiile lor:",
+  "note": "Fără conturi, fără reclame. Poziția ta rămâne pe telefon; harta de fundal vine de la serverele OpenStreetMap, care văd zona privită. Harta e incompletă. Urgențe: 112.",
+  "labels": [
+   "Apă",
+   "Farmacii",
+   "Defibrilatoare",
+   "Încărcare",
+   "Accesibilitate",
+   "Urgențe"
+  ]
+ },
+ "en": {
+  "more": "More layers:",
+  "h": "What is around you?",
+  "lead": "Water, pharmacies, defibrillators, charging, accessibility and emergency places in Romania, on one map.",
+  "open": "Open the map",
+  "each": "Each layer is also a standalone app, with reports:",
+  "other": "Parking and toilets are on the map too, with their own apps:",
+  "note": "No accounts, no ads. Your position stays on the phone; the background map comes from OpenStreetMap servers, which see the area you view. The map is incomplete. Emergency: 112.",
+  "labels": [
+   "Water",
+   "Pharmacies",
+   "Defibrillators",
+   "Charging",
+   "Accessibility",
+   "Emergency"
+  ]
+ },
+ "hu": {
+  "more": "További rétegek:",
+  "h": "Mi van körülötted?",
+  "lead": "Ivóvíz, patikák, defibrillátorok, töltők, akadálymentes és vészhelyzeti helyek Romániában, egy térképen.",
+  "open": "Térkép megnyitása",
+  "each": "Minden réteg külön alkalmazás is, jelentésekkel:",
+  "other": "A parkolók és a mosdók is rajta vannak a térképen, saját alkalmazással:",
+  "note": "Nincs fiók, nincs reklám. A helyzeted a telefonon marad; a háttértérkép az OpenStreetMap szervereiről jön, amelyek látják a nézett területet. A térkép hiányos. Vészhelyzet: 112.",
+  "labels": [
+   "Víz",
+   "Patikák",
+   "Defibrillátorok",
+   "Töltés",
+   "Akadálymentesség",
+   "Vészhelyzet"
+  ]
+ },
+ "de": {
+  "more": "Weitere Ebenen:",
+  "h": "Was ist um dich herum?",
+  "lead": "Trinkwasser, Apotheken, Defibrillatoren, Laden, Barrierefreiheit und Notfallorte in Rumänien auf einer Karte.",
+  "open": "Karte öffnen",
+  "each": "Jede Ebene ist auch eine eigene App mit Meldungen:",
+  "other": "Parkplätze und WCs sind auch auf der Karte, mit eigenen Apps:",
+  "note": "Keine Konten, keine Werbung. Dein Standort bleibt auf dem Telefon; die Hintergrundkarte kommt von OpenStreetMap-Servern, die den Ausschnitt sehen. Die Karte ist unvollständig. Notfall: 112.",
+  "labels": [
+   "Wasser",
+   "Apotheken",
+   "Defibrillatoren",
+   "Laden",
+   "Barrierefreiheit",
+   "Notfall"
+  ]
+ },
+ "fr": {
+  "more": "Autres couches :",
+  "h": "Qu’y a-t-il autour de vous ?",
+  "lead": "Eau, pharmacies, défibrillateurs, recharge, accessibilité et lieux d’urgence en Roumanie, sur une seule carte.",
+  "open": "Ouvrir la carte",
+  "each": "Chaque couche est aussi une application à part, avec signalements :",
+  "other": "Parkings et toilettes sont aussi sur la carte, avec leurs applications :",
+  "note": "Ni compte ni publicité. Votre position reste sur le téléphone ; le fond de carte vient des serveurs OpenStreetMap, qui voient la zone affichée. La carte est incomplète. Urgences : 112.",
+  "labels": [
+   "Eau",
+   "Pharmacies",
+   "Défibrillateurs",
+   "Recharge",
+   "Accessibilité",
+   "Urgences"
+  ]
+ }
+}

@@ -20,6 +20,9 @@ const map = L.map('map', { zoomControl: false }).setView(store.get('view', [44.4
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap (ODbL)' }).addTo(map);
 const group = L.layerGroup().addTo(map);
 let me = null;
+// legături distribuite: ?lat=…&lon=… (opțional &z=…)
+const link = new URLSearchParams(location.search), at = [Number(link.get('lat') ?? NaN), Number(link.get('lon') ?? NaN)];
+if (at.every(Number.isFinite)) map.setView(at, Number(link.get('z')) || 17);
 // LIBER și TRONUL își publică singure datele, în formatul lor; le aducem la [lat, lon, id, nume, {etichete}]
 const ADAPT = {
   liber: r => [r[0], r[1], 'p:' + r[0] + ',' + r[1], r[2], {}],
@@ -55,7 +58,9 @@ function card(l, p) {
   const open = G.isOpen(p[4].opening_hours); if (open !== null) d.append(el('div', '🕒 ' + t(open ? 'open' : 'closed')));
   const go = el('a', t('go')); go.href = `geo:${p[0]},${p[1]}?q=${p[0]},${p[1]}`;
   const app = el('a', t('app', { a: l.name })); app.href = appLink(l, p);
-  d.append(go, app); return d;
+  const fed = el('button', '🌐 ' + VatraFedi.t(lang, 'share'), 'fedi');
+  fed.onclick = () => VatraFedi.share(`${p[3] || (l.label[lang] ?? l.label.en)}\nhttps://vatra.fediverse.ro/app/?lat=${p[0]}&lon=${p[1]}\n#${VatraFedi.tagFor(l.name)} #VatraRO`, lang);
+  d.append(go, app, fed); return d;
 }
 function sheet(cards, sos) { $('body').replaceChildren(...(sos ? [el('p', t('sos'), 'notice')] : []), ...cards); $('sheet').hidden = false; }
 const SOS = ['defibrilatorul', 'scutul', 'spitalul'];
