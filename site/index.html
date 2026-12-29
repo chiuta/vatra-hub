@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VATRA · ce ai în jurul tău</title>
+<meta name="description" content="Apă, farmacii, defibrilatoare, încărcare, accesibilitate și locuri de urgență din România, pe o singură hartă.">
+<meta name="theme-color" content="#e65100">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.55 system-ui,sans-serif;color:#161a22;background:linear-gradient(180deg,#fdebdd,#fff 600px)}
+.wrap{max-width:900px;margin:0 auto;padding:16px 20px 48px}
+nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}nav b{margin-right:auto;letter-spacing:.06em}
+nav button{border:1px solid #cdd2da;background:#fff;border-radius:99px;padding:6px 10px;cursor:pointer}nav button[aria-pressed=true]{background:#e65100;border-color:#e65100;color:#fff}
+h1{font-size:clamp(2.2em,7vw,4em);line-height:1.05;margin:48px 0 14px}
+.btn{display:inline-block;background:#e65100;color:#fff;padding:16px 26px;border-radius:16px;font-weight:800;text-decoration:none;margin:12px 0}
+h2{margin:40px 0 12px;font-size:1.2em}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.card{display:flex;flex-direction:column;background:#fff;border:1px solid #e1e5ea;border-top:6px solid var(--c);border-radius:16px;padding:16px;text-decoration:none;color:inherit}.card span{font-size:2em}.card small{color:#666f7d}
+footer{margin-top:36px;color:#666f7d;font-size:.9em}footer a{color:inherit}
+</style>
+</head>
+<body><div class="wrap">
+<nav><b>🔥 VATRA</b><button data-l="ro" aria-pressed="true">RO</button><button data-l="en" aria-pressed="false">EN</button><button data-l="hu" aria-pressed="false">HU</button><button data-l="de" aria-pressed="false">DE</button><button data-l="fr" aria-pressed="false">FR</button></nav>
+<h1 data-t="h">Ce ai în jurul tău?</h1><p data-t="lead">Apă, farmacii, defibrilatoare, încărcare, accesibilitate și locuri de urgență din România, pe o singură hartă.</p><a class="btn" href="app/" data-t="open">Deschide harta</a>
+<h2 data-t="each">Fiecare strat e și o aplicație separată, cu raportări:</h2><div class="cards"><a class="card" style="--c:#0277bd" href="https://cismeaua.fediverse.ro/"><span>🚰</span><b>CIȘMEAUA</b><small data-i="0">Apă</small></a><a class="card" style="--c:#2e7d32" href="https://farmacia.fediverse.ro/"><span>💊</span><b>FARMACIA</b><small data-i="1">Farmacii</small></a><a class="card" style="--c:#c62828" href="https://defibrilatorul.fediverse.ro/"><span>❤️</span><b>DEFIBRILATORUL</b><small data-i="2">Defibrilatoare</small></a><a class="card" style="--c:#6a1b9a" href="https://priza.fediverse.ro/"><span>🔌</span><b>PRIZA</b><small data-i="3">Încărcare</small></a><a class="card" style="--c:#00695c" href="https://rampa.fediverse.ro/"><span>♿</span><b>RAMPA</b><small data-i="4">Accesibilitate</small></a><a class="card" style="--c:#37474f" href="https://scutul.fediverse.ro/"><span>🛡️</span><b>SCUTUL</b><small data-i="5">Urgențe</small></a></div>
+<h2 data-t="other">Parcare și toalete au aplicațiile lor:</h2><div class="cards"><a class="card" style="--c:#1565c0" href="https://liber.fediverse.ro/"><span>🅿️</span><b>LIBER</b></a><a class="card" style="--c:#4a2d85" href="https://tronul.fediverse.ro/"><span>🚽</span><b>TRONUL</b></a></div>
+<footer><p data-t="note">Fără conturi, fără reclame. Poziția ta rămâne pe telefon; harta de fundal vine de la serverele OpenStreetMap, care văd zona privită. Harta e incompletă. Urgențe: 112.</p>© OpenStreetMap contributors (ODbL) · Apache-2.0 — Alexio · <a href="https://github.com/chiuta/vatra-hub">GitHub</a></footer>
+</div>
+<script>
+const P={"ro": {"h": "Ce ai în jurul tău?", "lead": "Apă, farmacii, defibrilatoare, încărcare, accesibilitate și locuri de urgență din România, pe o singură hartă.", "open": "Deschide harta", "each": "Fiecare strat e și o aplicație separată, cu raportări:", "other": "Parcare și toalete au aplicațiile lor:", "note": "Fără conturi, fără reclame. Poziția ta rămâne pe telefon; harta de fundal vine de la serverele OpenStreetMap, care văd zona privită. Harta e incompletă. Urgențe: 112.", "labels": ["Apă", "Farmacii", "Defibrilatoare", "Încărcare", "Accesibilitate", "Urgențe"]}, "en": {"h": "What is around you?", "lead": "Water, pharmacies, defibrillators, charging, accessibility and emergency places in Romania, on one map.", "open": "Open the map", "each": "Each layer is also a standalone app, with reports:", "other": "Parking and toilets have their own apps:", "note": "No accounts, no ads. Your position stays on the phone; the background map comes from OpenStreetMap servers, which see the area you view. The map is incomplete. Emergency: 112.", "labels": ["Water", "Pharmacies", "Defibrillators", "Charging", "Accessibility", "Emergency"]}, "hu": {"h": "Mi van körülötted?", "lead": "Ivóvíz, patikák, defibrillátorok, töltők, akadálymentes és vészhelyzeti helyek Romániában, egy térképen.", "open": "Térkép megnyitása", "each": "Minden réteg külön alkalmazás is, jelentésekkel:", "other": "A parkolásnak és a mosdóknak saját alkalmazása van:", "note": "Nincs fiók, nincs reklám. A helyzeted a telefonon marad; a háttértérkép az OpenStreetMap szervereiről jön, amelyek látják a nézett területet. A térkép hiányos. Vészhelyzet: 112.", "labels": ["Víz", "Patikák", "Defibrillátorok", "Töltés", "Akadálymentesség", "Vészhelyzet"]}, "de": {"h": "Was ist um dich herum?", "lead": "Trinkwasser, Apotheken, Defibrillatoren, Laden, Barrierefreiheit und Notfallorte in Rumänien auf einer Karte.", "open": "Karte öffnen", "each": "Jede Ebene ist auch eine eigene App mit Meldungen:", "other": "Parken und WCs haben eigene Apps:", "note": "Keine Konten, keine Werbung. Dein Standort bleibt auf dem Telefon; die Hintergrundkarte kommt von OpenStreetMap-Servern, die den Ausschnitt sehen. Die Karte ist unvollständig. Notfall: 112.", "labels": ["Wasser", "Apotheken", "Defibrillatoren", "Laden", "Barrierefreiheit", "Notfall"]}, "fr": {"h": "Qu’y a-t-il autour de vous ?", "lead": "Eau, pharmacies, défibrillateurs, recharge, accessibilité et lieux d’urgence en Roumanie, sur une seule carte.", "open": "Ouvrir la carte", "each": "Chaque couche est aussi une application à part, avec signalements :", "other": "Le stationnement et les toilettes ont leurs applications :", "note": "Ni compte ni publicité. Votre position reste sur le téléphone ; le fond de carte vient des serveurs OpenStreetMap, qui voient la zone affichée. La carte est incomplète. Urgences : 112.", "labels": ["Eau", "Pharmacies", "Défibrillateurs", "Recharge", "Accessibilité", "Urgences"]}};
+function set(l){const p=P[l]||P.en;l=P[l]?l:'en';document.documentElement.lang=l;
+for(const x of document.querySelectorAll('[data-t]'))x.textContent=p[x.dataset.t];
+for(const x of document.querySelectorAll('[data-i]'))x.textContent=p.labels[x.dataset.i];
+for(const b of document.querySelectorAll('[data-l]'))b.setAttribute('aria-pressed',b.dataset.l===l);}
+let s=null;try{s=JSON.parse(localStorage.getItem('vatra:lang'))}catch{}
+for(const b of document.querySelectorAll('[data-l]'))b.onclick=()=>{try{localStorage.setItem('vatra:lang',JSON.stringify(b.dataset.l))}catch{}set(b.dataset.l)};
+set(s||(navigator.language||'ro').slice(0,2));
+</script>
+</body></html>

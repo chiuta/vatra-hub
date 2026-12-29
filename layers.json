@@ -1,0 +1,8 @@
+[
+ {"id":"cismeaua","icon":"🚰","name":"CIȘMEAUA","color":"#0277bd","bad":["dry","dirty"],"label":{"ro":"Apă","en":"Water","hu":"Víz","de":"Wasser","fr":"Eau"}},
+ {"id":"farmacia","icon":"💊","name":"FARMACIA","color":"#2e7d32","bad":["closed","gone"],"label":{"ro":"Farmacii","en":"Pharmacies","hu":"Patikák","de":"Apotheken","fr":"Pharmacies"}},
+ {"id":"defibrilatorul","icon":"❤️","name":"DEFIBRILATORUL","color":"#c62828","bad":[],"label":{"ro":"Defibrilatoare","en":"Defibrillators","hu":"Defibrillátorok","de":"Defibrillatoren","fr":"Défibrillateurs"}},
+ {"id":"priza","icon":"🔌","name":"PRIZA","color":"#6a1b9a","bad":["broken"],"label":{"ro":"Încărcare","en":"Charging","hu":"Töltés","de":"Laden","fr":"Recharge"}},
+ {"id":"rampa","icon":"♿","name":"RAMPA","color":"#00695c","bad":["blocked","no"],"label":{"ro":"Accesibilitate","en":"Accessibility","hu":"Akadálymentesség","de":"Barrierefreiheit","fr":"Accessibilité"}},
+ {"id":"scutul","icon":"🛡️","name":"SCUTUL","color":"#37474f","bad":[],"label":{"ro":"Urgențe","en":"Emergency","hu":"Vészhelyzet","de":"Notfall","fr":"Urgences"}}
+]
