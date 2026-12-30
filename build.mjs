@@ -29,6 +29,13 @@ writeFileSync(`${tmp}/app.json`, JSON.stringify({
 execFileSync(process.execPath, [resolve(core, 'landing.mjs'), tmp, out], { stdio: 'inherit' });
 rmSync(tmp, { recursive: true });
 rmSync(`${out}/pagina.json`);
+// statistici pe aplicație: secțiune proprie în prezentare, completată în pagină de stats.js
+const home = readFileSync(`${out}/index.html`, 'utf8');
+const mark = '<section id="how">';
+if (!home.includes(mark)) throw new Error('nu găsesc locul pentru statistici în prezentare');
+const css = '#stats .st-top{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:18px}#stats .st-top div{display:flex;flex-direction:column;text-align:center;padding:14px 22px;border-radius:16px;background:#fff;color:#16131f;box-shadow:0 6px 24px #0001}#stats .st-top b{font-size:1.7em}#stats .st-scroll{overflow-x:auto;background:#fff;color:#16131f;border-radius:16px;box-shadow:0 6px 24px #0001}#stats table{border-collapse:collapse;width:100%;font-size:.92em}#stats th,#stats td{padding:9px 12px;border-bottom:1px solid #eee;text-align:right;white-space:nowrap}#stats th:first-child{text-align:left;position:sticky;left:0;background:#fff}#stats td:nth-child(6){white-space:normal;min-width:11em}#stats a{color:inherit;text-decoration:none;font-weight:700}#stats .st-note{text-align:center;font-size:.85em;opacity:.75}';
+writeFileSync(`${out}/index.html`, home.replace(mark, `<style>${css}</style><section id="stats"></section>\n${mark}`)
+  .replace('</body>', '<script src="app/layers.js"></script>\n<script src="stats.js"></script>\n</body>'));
 cpSync(`${core}/src/geo.js`, `${out}/app/geo.js`);
 cpSync(`${core}/src/fedi.js`, `${out}/app/fedi.js`);
 writeFileSync(`${out}/app/layers.js`, `globalThis.LAYERS = ${JSON.stringify(layers)};\nglobalThis.HUB_L10N = ${JSON.stringify(ui)};\n`);
