@@ -102,7 +102,7 @@ $('near').onclick = () => navigator.geolocation?.getCurrentPosition(async pos =>
 }, () => { $('status').textContent = t('noloc'); }, { enableHighAccuracy: true, timeout: 12000 });
 function texts() {
   document.documentElement.lang = lang;
-  document.documentElement.dir = ['yi', 'ar', 'fa', 'ur', 'he'].includes(lang) ? 'rtl' : 'ltr';
+  document.documentElement.dir = ['yi', 'ar', 'fa', 'ur', 'he', 'ps'].includes(lang) ? 'rtl' : 'ltr';
   $('near').textContent = t('near');
   $('layers').replaceChildren(...LAYERS.map(l => {
     const b = el('button', l.icon + ' ' + (l.label[lang] ?? l.label.en)); b.style.setProperty('--c', l.color); b.setAttribute('aria-pressed', active.has(l.id));
