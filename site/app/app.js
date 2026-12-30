@@ -108,6 +108,10 @@ function texts() {
     const b = el('button', l.icon + ' ' + (l.label[lang] ?? l.label.en)); b.style.setProperty('--c', l.color); b.setAttribute('aria-pressed', active.has(l.id));
     b.onclick = () => { active.has(l.id) ? active.delete(l.id) : active.add(l.id); b.setAttribute('aria-pressed', active.has(l.id)); store.set('layers', [...active]); render(); refresh(); };
     return b;
+  }), ...(globalThis.MORE || []).map(m => {
+    const a = el('a', `${m.icon} ${m.name} ↗`); a.title = m.desc[lang] ?? m.desc.en;
+    const href = () => { const c = map.getCenter(); a.href = `https://${m.id}.fediverse.ro/app/?lang=${lang}&lat=${c.lat.toFixed(5)}&lon=${c.lng.toFixed(5)}`; };
+    href(); a.onclick = href; return a;
   }));
 }
 for (const [code, d] of Object.entries(L10N)) { const o = el('option', d._); o.value = code; $('lang').append(o); }
