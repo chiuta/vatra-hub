@@ -12,7 +12,7 @@ Object.assign(L10N, globalThis.HUB_L10N);
 const G = globalThis.VatraGeo, $ = id => document.getElementById(id);
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('vatra:' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('vatra:' + k, JSON.stringify(v)); } catch {} } };
-let lang = store.get('lang', (navigator.language || 'ro').split('-')[0]); if (!L10N[lang]) lang = 'en';
+let lang = store.get('lang', (navigator.language || 'ro').split('-')[0].replace(/^fil$/, 'tl').replace(/^n[on]$/, 'nb')); if (!L10N[lang]) lang = 'en';
 const t = (k, v = {}) => (L10N[lang][k] ?? L10N.en[k]).replace(/\{(\w+)\}/g, (_, n) => v[n]);
 const active = new Set(store.get('layers', ['cismeaua', 'farmacia']));
 const state = Object.fromEntries(LAYERS.map(l => [l.id, { index: null, counties: {}, bad: new Set() }]));
